@@ -76,7 +76,7 @@ Welcome to the EduAvatar wiki!
                            └ 复杂→FAISS检索 → 命中？→ 是→分步解题 → 输出
                                                        └ 否→网络搜索 → 分步解题 → 输出
 ```
-![[Pasted image 20260609144827.png]]
+![LangGraph Agent 工作流](wiki-png/langgraph-studio-workflow.png)
 ### 2.3 Wav2Lip — 给 AI 装上"嘴巴和脸"
 
 **Wav2Lip** 是一个经典的唇形同步模型，输入一段音频和一张人脸图片，输出口型与音频完美匹配的人脸视频帧。
@@ -182,7 +182,7 @@ cp -r wav2lip256_avatar1 前端/LiveTalking-main/data/avatars/
 > ✅ **验证**：完成后应能看到 `models/wav2lip.pth` 文件，以及 `data/avatars/wav2lip256_avatar1/` 目录。
 
 #### 3.3.2 BGE 嵌入模型（知识库用）
-![[Pasted image 20260609145317.png]]
+![BGE 模型对比](wiki-png/bge-model-comparison.png)
 首次运行知识库构建脚本时会自动从 HuggingFace 下载。国内可设置镜像加速：
 
 ```bash
@@ -194,9 +194,9 @@ $env:HF_ENDPOINT="https://hf-mirror.com"
 ```
 
 
-![[Pasted image 20260609145406.png|697]]
+![BGE 模型页面](wiki-png/bge-model-page.png)
 
-![[Pasted image 20260609145443.png|697]]
+![BGE 的 LangChain 调用示例](wiki-png/bge-langchain-usage.png)
 
 ### 3.4 API Key 配置
 
@@ -236,7 +236,7 @@ EduAvatar/
     ├── 知识点讲义.docx
     └── 补充资料.txt
 ```
-![[9d666a3c-a15c-487e-bbc8-e29d75450f1d.png]]
+![课程资料目录示例](wiki-png/course-data-folder.png)
 
 #### 3.5.2 构建知识库索引
 
@@ -260,7 +260,7 @@ faiss_store/index.faiss  +  index.pkl
 ```
 
 运行成功后会看到类似输出：
-![[Pasted image 20260609141845.png]]
+![FAISS 知识库构建结果](wiki-png/faiss-build-output.png)
 
 ### 3.6 RAG 知识库查询测试
 
@@ -272,7 +272,7 @@ python rag_faiss_query.py --query "什么是二叉树？"
 
 # 返回 Top-4 相关文档片段及相似度评分
 ```
-![[Pasted image 20260609142158.png]]
+![FAISS 知识库查询测试](wiki-png/faiss-query-test.png)
 > 可选参数：`--index_dir` 指定索引路径，`-k` 控制返回结果数量（默认 4）。
 
 ---
@@ -688,7 +688,7 @@ async def search(query: str) -> dict:
 
 整个 Agent 工作流由以下节点组成，完整覆盖"讲解知识点"和"解答题目"两大场景：
 
-![[Pasted image 20260609151729.png]]
+![Agent 工作流节点图](wiki-png/agent-workflow-diagram.png)
 **各节点职责**：
 
 | 节点 | 职责 |
@@ -721,15 +721,18 @@ langgraph dev
 ```
 
 > ⚠️ **常见报错**：启动时如果出现 `protobuf` 版本冲突
-> ![[42f41f0e-9407-4b3c-8ab2-5bbe6faa8921.png]]按以下步骤修复：
->![[ca6895cca1870331160f5edae5ae12f4.jpg]]
+> ![Protobuf 版本冲突报错](wiki-png/protobuf-version-conflict.png)
+>
+> 按以下步骤修复：
+>
+> ![Protobuf 冲突修复命令](wiki-png/protobuf-fix-command.png)
 > ```bash
 > pip uninstall fireworks-ai -y
 > pip install -U "protobuf>=6.32.1,<7"
 > ```
 >
 > 然后重新执行 `langgraph dev` 即可。
-![[cae34a73c9e4fd4595dc199f63424cf8.jpg]]
+![LangGraph 服务启动成功](wiki-png/langgraph-server-started.png)
 
 启动成功后终端会输出：
 
@@ -750,7 +753,7 @@ langgraph dev
             → layered_rewriting_node → output_teaching_content_node → END
    ```
 
-![[屏幕截图 2026-03-07 214654.png|599]]
+![LangGraph Studio 工作流调试界面](wiki-png/langgraph-studio-workflow.png)
 
 4. **点击任意高亮节点**，可以在右侧面板查看该节点的输入和输出数据，方便调试每个环节的处理逻辑
 
@@ -922,7 +925,7 @@ python app.py
 2. **文本输入框** — 可以直接打字提问
 3. **麦克风按钮** — 点击后说话，自动语音识别
 4. **对话记录区** — 显示问题和回答的文字记录
-![[Pasted image 20260609144301.png]]
+![数字人交互平台主界面](wiki-png/digital-avatar-dashboard.png)
 ### 6.6 交互效果演示
 
 **场景一：讲解知识点**
@@ -939,7 +942,7 @@ python app.py
 这一端叫栈顶 另一端叫栈底
 以上内容主要参考了本地知识库中的资料
 ```
-![[Pasted image 20260609144407.png]]
+![数字人课程问答演示](wiki-png/digital-avatar-conversation.png)
 
 
 ### 7.1 测试数字人 TTS 播报
